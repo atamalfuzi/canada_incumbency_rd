@@ -6,9 +6,9 @@ import pytest
 
 import data
 from checks import add_balance_columns
-from estimate import assignment_table, legacy_ols, rd_fit
+from estimate import legacy_ols, rd_fit, table_2022
 
-# Results.pdf from the 2022 assignment: coefficient and standard error for each cell, then N.
+# Results.pdf from the 2022 run: coefficient and standard error for each cell, then N.
 ATA = {
     ("Combined", "Linear (+/-15%)"): (0.112, 0.0322, 6465),
     ("Combined", "Linear (+/-10%)"): (0.0941, 0.0376, 4742),
@@ -34,7 +34,7 @@ ATA = {
 MEANS = {"Combined": 0.456, "Liberal pre-1950": 0.612, "Liberal post-1950": 0.430, "Conservative pre-1950": 0.479, "Conservative post-1950": 0.378}
 
 
-def check_against_assignment(table):
+def check_against_2022(table):
     table = table.set_index(["group", "spec"])
     for cell, (coef, se, n) in ATA.items():
         assert table.loc[cell, "coef"] == pytest.approx(coef, abs=0.0006), cell
@@ -45,12 +45,12 @@ def check_against_assignment(table):
 
 
 def test_committed_table_matches_the_2022_results():
-    check_against_assignment(pd.read_csv("output/assignment_table.csv"))
+    check_against_2022(pd.read_csv("output/table_2022.csv"))
 
 
 @pytest.mark.skipif(not data.SOURCE_FILE.exists(), reason="the 1867-2008 file isn't redistributable")
 def test_table_rebuilt_from_the_source_file_matches_the_2022_results():
-    check_against_assignment(assignment_table(data.load_source()))
+    check_against_2022(table_2022(data.load_source()))
 
 
 def made_up(jump, n=20000, seed=1):

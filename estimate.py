@@ -1,4 +1,4 @@
-"""Reproduce the 2022 assignment table, then re-estimate with data-driven bandwidths and new elections.
+"""Reproduce the 2022 results table, then re-estimate with data-driven bandwidths and new elections.
 
 Writes CSV tables to output/. Run after data.py.
 """
@@ -34,7 +34,7 @@ def legacy_ols(frame, degree, h, y="win", x="mv_prev", province="Province", parl
     return {"coef": fit.params["t"], "se": fit.bse["t"], "n": int(fit.nobs)}
 
 
-def assignment_table(source):
+def table_2022(source):
     """The five columns of the 2022 table, on the 1867-2008 file."""
     s = source[(source["Repeat party"] == 1) & source["Combined party"].isin(["Liberal", "Conservative Party of Canada"])]
     lib = s["Combined party"] == "Liberal"
@@ -185,7 +185,7 @@ if __name__ == "__main__":
     official = pd.read_csv("data/official.csv", low_memory=False)
     notional = pd.read_csv("data/notional.csv", low_memory=False)
     tables = {
-        "assignment_table": assignment_table(data.load_source()),
+        "table_2022": table_2022(data.load_source()),
         "rd_bins": bins_table(sample),
         "main": main_table(sample),
         "bandwidth": bandwidth_table(sample),

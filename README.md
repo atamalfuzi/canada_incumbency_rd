@@ -20,7 +20,7 @@ Ranges are 95%. A point here is a percentage point, so 0.116 in a table is 11.6 
 
 ### 1. Do the 2022 numbers reproduce?
 
-Yes. `tests/test_estimate.py` checks every cell of the 2022 results table against the Python rewrite: four specifications in each of five groups, with their standard errors and sample sizes, plus the means.
+Yes. `tests/test_estimate.py` checks every cell of the 2022 results table against the Python rewrite: four specifications in each of five groups, with their standard errors and sample sizes, plus the means. The check is against my 2022 numbers; the paper's own published estimates aren't compared here.
 
 | Specification | 2022, 1872–2008 | Standard error | N | This repo, 1872–2025 | Standard error | N |
 |---|---:|---:|---:|---:|---:|---:|
@@ -150,7 +150,7 @@ Not covered: the paper's party and individual split, and campaign spending, whic
 
 | Source | Used for | Licence |
 |---|---|---|
-| Kendall and Rekkas's candidate file, 1867–2008, built from Library of Parliament records according to the paper | 1872–2008 estimates | I found no licence, so it is **not in this repo**. My copy comes from the 2022 assignment. |
+| Kendall and Rekkas's candidate file, 1867–2008, built from Library of Parliament records according to the paper | 1872–2008 estimates | I found no licence, so it is **not in this repo**. My copy comes from my 2022 run. |
 | [Official Voting Results, Tables 11 and 12](https://www.elections.ca/content.aspx?section=res&dir=rep/off&document=index&lang=e), Elections Canada: 2004, 2006, 2008, 2011, 2015, 2019, 2021 | Results and elector counts | Open Government Licence – Canada ([2015](https://open.canada.ca/data/en/dataset/775f3136-1aa3-4854-a51e-1a2dab362525), [2019](https://open.canada.ca/data/en/dataset/199e5070-2fd5-49d3-aa21-aece08964d18), [2021](https://open.canada.ca/data/en/dataset/065439a9-c194-4259-9c95-245a852be4a1)). The earlier years' records I checked are their poll-by-poll results ([2008](https://open.canada.ca/data/en/dataset/d356c792-5cb0-46c1-be74-a86f804a0e93), [2011](https://open.canada.ca/data/en/dataset/b1fabdfd-72c5-42b0-a07e-a04e0148f7a4)). |
 | [45th General Election: Official Voting Results](https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e), Elections Canada, 2025 | Results and elector counts | I found no open data record yet. Elections Canada's [terms](https://www.elections.ca/content.aspx?section=pri&document=index&lang=e) allow non-commercial reproduction with attribution. |
 | [Transposition of Votes, 2013 Representation Order](https://www.elections.ca/res/cir/trans2013/default.asp?lang=e) and [Transposition of Votes from the 44th General Election to the 2023 Representation Orders](https://www.elections.ca/content.aspx?section=res&dir=rep/tra/2023rep&document=index&lang=e), Elections Canada | Links and transposed margins | Elections Canada's terms, as above. |
