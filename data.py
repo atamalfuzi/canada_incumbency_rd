@@ -313,16 +313,14 @@ def build_sample(candidates, links):
     for year, previous in PREVIOUS.items():
         now = candidates[(candidates.year == year) & (candidates.party != "Other")].copy()
         before = candidates[(candidates.year == previous) & (candidates.party != "Other")]
-        if year in BY_NAME:
-            now["prev_id"], right = now["key"], before.assign(prev_id=before["key"])
-            now["link_overlap"] = 1.0
-        elif year in (2015, 2025):
+        if year in (2015, 2025):
             link = links[links.year == year].astype({"fed": object}).set_index("fed")
             now["prev_id"] = now["id"].map(link["old_fed"]).astype(object)
             now["link_overlap"] = now["id"].map(link["overlap"]).astype(float)
             right = before.assign(prev_id=before["id"].astype(object))
         else:
-            now["prev_id"], right = now["id"], before.assign(prev_id=before["id"])
+            id_column = "key" if year in BY_NAME else "id"
+            now["prev_id"], right = now[id_column], before.assign(prev_id=before[id_column])
             now["link_overlap"] = 1.0
         now = now[~now["prev_id"].isin(excluded_by_election(candidates, year))]
         lag = right[["prev_id", "party", "mv", "n_candidates", "valid_votes", "electors", "key"]].rename(columns={

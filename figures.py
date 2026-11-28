@@ -27,10 +27,6 @@ def save(fig, name, title, subtitle, caption):
     plt.close(fig)
 
 
-def percent_points(ax):
-    ax.yaxis.set_major_formatter(lambda v, _: f"{v * 100:+.0f}" if v else "0")
-
-
 def rd_plot():
     bins = pd.read_csv(OUTPUT / "rd_bins.csv")
     main = pd.read_csv(OUTPUT / "main.csv")
@@ -84,7 +80,6 @@ def dots(ax, labels, coef, low, high, colour=BLUE, offset=0.0, label=None):
     y = np.arange(len(labels))[::-1] + offset
     ax.hlines(y, low, high, color=colour, lw=2)
     ax.scatter(coef, y, color=colour, s=64, zorder=3, edgecolor="white", linewidth=1.2, label=label)
-    return y
 
 
 def eras():
